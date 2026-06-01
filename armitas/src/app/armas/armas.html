@@ -1,0 +1,82 @@
+<div class="container">
+
+  <h2>🔫 Detector de Armas con IA</h2>
+
+  <div class="controls">
+
+    <button
+      (click)="toggleCamara()"
+      [class.encendida]="camaraEncendida">
+
+      {{ camaraEncendida ? '🔴 Apagar' : '🟢 Encender' }}
+
+    </button>
+
+    <div class="status-indicator">
+      <span
+        [style.color]="camaraEncendida ? 'green' : 'gray'">
+      </span>
+    </div>
+
+  </div>
+
+  <div class="main-layout">
+
+    <div class="video-container">
+
+      <video
+        #videoElement
+        autoplay
+        playsinline
+        [muted]="true"
+        style="display:none;">
+      </video>
+
+      <canvas
+        #canvasElement
+        width="640"
+        height="480">
+      </canvas>
+
+    </div>
+
+    <div
+      class="sidebar"
+      *ngIf="detecciones.length > 0">
+
+      <h3>Detecciones Activas:</h3>
+
+      <div
+        *ngFor="let d of detecciones"
+        class="card-deteccion">
+
+        <p>
+          <strong>
+            {{ d.nombre | uppercase }}
+          </strong>
+        </p>
+
+        <p>
+          Confianza:
+          {{ (d.confianza * 100).toFixed(0) }}%
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      class="recorte-container"
+      *ngIf="ultimaCaptura">
+
+      <h3>📸 Última Evidencia</h3>
+
+      <img
+        [src]="ultimaCaptura"
+        alt="captura">
+
+    </div>
+
+  </div>
+
+</div>
